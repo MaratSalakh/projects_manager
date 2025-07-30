@@ -1,0 +1,7 @@
+<div class="main">
+  <app-item
+    (deleteItemEvent)="deleteItem($event)"
+    *ngFor="let task of tasks"
+    [child]="task"
+  ></app-item>
+</div>

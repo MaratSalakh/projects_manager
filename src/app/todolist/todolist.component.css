@@ -1,0 +1,10 @@
+.main {
+  border-style: solid;
+  border-width: 1px;
+  border-color: lightgray;
+  width: 400px;
+  height: 600px;
+  margin: 20px;
+  border-radius: 25px;
+  padding: 20px;
+}
