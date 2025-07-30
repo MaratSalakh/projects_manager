@@ -9,7 +9,7 @@ export const routes: Routes = [
     title: 'Home',
   },
   {
-    path: '/todolist',
+    path: 'todolist',
     component: TodolistComponent,
     title: 'Todolist',
   },
