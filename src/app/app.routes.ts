@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './home/home.component';
-import { TodolistComponent } from './todolist/todolist.component';
+import { HomeComponent } from './pages/home/home.component';
+import { TodolistComponent } from './pages/todolist/todolist.component';
 
 export const routes: Routes = [
   {
