@@ -31,6 +31,8 @@ export class NavBarComponent {
   events: string[] = [];
   opened = false;
 
+
+
   changeOpened() {
     this.opened = !this.opened;
   }
