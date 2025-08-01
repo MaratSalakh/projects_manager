@@ -1,9 +1,10 @@
-<div class="container">
-  <mat-selection-list>
-    <mat-list-option
-      *ngFor="let task of tasks"
-      (deleteItemEvent)="deleteItem(task.id)"
-      >{{ task }}</mat-list-option
-    >
-  </mat-selection-list>
+<div class="containerCustom">
+  <div
+    class="listItem"
+    *ngFor="let task of tasks"
+    (deleteItemEvent)="deleteItem(task.id)"
+  >
+    {{ task.id }}
+    <app-input-custom></app-input-custom>
+  </div>
 </div>
