@@ -1,10 +1,17 @@
 <div class="containerCustom">
-  <div
-    class="listItem"
-    *ngFor="let task of tasks"
-    (deleteItemEvent)="deleteItem(task.id)"
-  >
-    {{ task.id }}
-    <app-input-custom></app-input-custom>
+  <div class="list">
+    <div
+      class="task"
+      *ngFor="let task of tasks"
+    >
+      <div class="task_id">{{ task.id }}</div>
+      <app-input-custom></app-input-custom>
+      <button (click)="deleteTask(task.id)" mat-icon-button>
+        <mat-icon class="material-icons">delete</mat-icon>
+      </button>
+    </div>
   </div>
+  <button (click)="addTask()" mat-fab>
+    <mat-icon class="material-icons">add</mat-icon>
+  </button>
 </div>

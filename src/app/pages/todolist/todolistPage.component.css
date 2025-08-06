@@ -1,12 +1,23 @@
 .containerCustom {
   width: fit-content;
-}
-
-.listItem {
+  min-width: 400px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  border-radius: 20px;
   padding: 10px;
-  margin: 10px;
+}
+
+.list{
+  margin-inline: 20px;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.task_id {
+  margin-top: 20px;
+  margin-right: 10px;
 }

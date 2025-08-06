@@ -2,30 +2,31 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { InputCustomComponent } from '../../components/input-custom/input-custom.component';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-todolist-page',
   standalone: true,
-  imports: [MatListModule, CommonModule, InputCustomComponent],
+  imports: [
+    MatListModule,
+    CommonModule,
+    InputCustomComponent,
+    MatButtonModule,
+    MatIconModule,
+  ],
   templateUrl: './todolistPage.component.html',
   styleUrl: './todolistPage.component.css',
 })
 export class TodolistPage {
-  title = 'todo_angular';
-  tasks = [
-    { id: 1, value: '' },
-    { id: 2, value: '' },
-    { id: 3, value: '' },
-    { id: 4, value: '' },
-    { id: 5, value: '' },
-    { id: 6, value: '' },
-    { id: 7, value: '' },
-    { id: 8, value: '' },
-    { id: 9, value: '' },
-    { id: 10, value: '' },
-  ];
+  currentId = 0;
+  tasks: { id: number; value: string }[] = [];
 
-  deleteItem = (idTask: number) => {
+  addTask() {
+    this.tasks.push({id: this.currentId++, value: ''});
+  }
+
+  deleteTask = (idTask: number) => {
     this.tasks = this.tasks.filter((task) => task.id !== idTask);
   };
 }
