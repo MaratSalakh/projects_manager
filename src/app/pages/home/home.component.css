@@ -1,0 +1,16 @@
+.main {
+  margin: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 25%);
+
+  row-gap: 20px;
+
+  justify-content: space-around;
+  justify-items: center;
+  align-items: center;
+}
+
+.card {
+  width: 400px;
+  height: 250px;
+}
