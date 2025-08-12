@@ -18,10 +18,25 @@ export class ProjectsService {
     );
   }
 
+  createProject() {
+    return this.http
+      .post<any[]>(this.path, {
+        title: 'Nike Air Max 270',
+        price: 15600,
+        imageUrl: '/sneakers/sneakers-2.jpg',
+      })
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          console.error('Ошибка запроса: ' + err.message);
+          return of([]); // Возвращаем пустой массив при ошибке
+        })
+      );
+  }
+
   deleteProject(id: number) {
     return this.http.delete<any[]>(`${this.path}/${id}`).pipe(
       catchError((err: HttpErrorResponse) => {
-        console.error('Ошибка загрузки: ' + err.message);
+        console.error('Ошибка запроса: ' + err.message);
         return of([]); // Возвращаем пустой массив при ошибке
       })
     );
