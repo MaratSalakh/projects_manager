@@ -1,19 +1,24 @@
 <div class="main">
-  <div *ngFor="let project of projects">
-    <mat-card class="card">
-      <mat-card-header>
-        <mat-card-subtitle>{{ project.id }}</mat-card-subtitle>
-        <mat-card-title>{{ project.name }}</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>{{ project.price }}</p>
-        <p>{{ project.year }}</p>
-        <mat-divider></mat-divider>
-      </mat-card-content>
-      <mat-card-actions>
-        <button (click)="deleteProject(project.id)" mat-button>delete</button>
-        <button mat-button>SHARE</button>
-      </mat-card-actions>
-    </mat-card>
+  <div class="controlls">
+    <button mat-button (click)="openDialog()">Create project</button>
+  </div>
+
+  <div class="content">
+    <div *ngFor="let project of projectsService.projects">
+      <mat-card class="card">
+        <mat-card-header>
+          <mat-card-subtitle>{{ project.id }}</mat-card-subtitle>
+          <mat-card-title>{{ project.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ project.price }}</p>
+          <p>{{ project.year }}</p>
+          <mat-divider></mat-divider>
+        </mat-card-content>
+        <mat-card-actions>
+          <button (click)="deleteProject(project.id)" mat-button>delete</button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
   </div>
 </div>

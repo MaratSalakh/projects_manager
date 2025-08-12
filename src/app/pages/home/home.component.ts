@@ -4,7 +4,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { ProjectsService } from '../../../services/projects.servise';
+import { ProjectsNetworkService } from '../../../services/projectsNetwork.servise';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogCustomComponent } from '../../components/dialog-custom/dialog-custom.component';
+import { ProjectsService } from '../../../services/projects.service';
 
 @Component({
   selector: 'app-home',
@@ -20,16 +23,31 @@ import { ProjectsService } from '../../../services/projects.servise';
   styleUrl: './home.component.css',
 })
 export class HomeComponent {
-  projects: any[] = [];
-  private projectsService = inject(ProjectsService);
+  projectsService = inject(ProjectsService);
+
+  private projectsNetworkService = inject(ProjectsNetworkService);
+  private dialog = inject(MatDialog);
 
   ngOnInit() {
-    this.projectsService.getData().subscribe((data) => (this.projects = data));
+    this.projectsNetworkService
+      .getData()
+      .subscribe((data) => (this.projectsService.projects = data));
   }
 
   deleteProject(id: number) {
-    this.projectsService
+    this.projectsNetworkService
       .deleteProject(id)
-      .subscribe(() => this.projects = this.projects.filter((project) => project.id !== id));
+      .subscribe(
+        () =>
+          (this.projectsService.projects = this.projectsService.projects.filter((project) => project.id !== id))
+      );
+  }
+
+  openDialog() {
+    const dialogRef = this.dialog.open(DialogCustomComponent);
+
+    dialogRef.afterClosed().subscribe((result) => {
+      console.log(`Dialog result: ${result}`);
+    });
   }
 }
