@@ -5,7 +5,7 @@ import { catchError, of } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class ProjectsService {
+export class ProjectsNetworkService {
   private path = 'https://7bafde6a034d637d.mokky.dev/projects';
   private http = inject(HttpClient);
 
