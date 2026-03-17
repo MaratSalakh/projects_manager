@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { catchError, of } from 'rxjs';
+import { ProjectsService } from './projects.service';
 
 @Injectable({
   providedIn: 'root',
@@ -8,6 +9,7 @@ import { catchError, of } from 'rxjs';
 export class ProjectsNetworkService {
   private path = 'https://7bafde6a034d637d.mokky.dev/projects';
   private http = inject(HttpClient);
+  private projectsService = inject(ProjectsService);
 
   getData() {
     return this.http.get<any[]>(this.path).pipe(
@@ -18,10 +20,11 @@ export class ProjectsNetworkService {
     );
   }
 
+  /// wtf
   createProject() {
     return this.http
       .post<any[]>(this.path, {
-        title: 'Nike Air Max 270',
+        title: this.projectsService.currentProjectTitle$,
         price: 15600,
         imageUrl: '/sneakers/sneakers-2.jpg',
       })

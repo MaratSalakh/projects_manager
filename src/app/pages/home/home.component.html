@@ -7,11 +7,13 @@
     <div *ngFor="let project of projectsService.projects">
       <mat-card class="card">
         <mat-card-header>
-          <mat-card-subtitle>{{ project.id }}</mat-card-subtitle>
-          <mat-card-title>{{ project.title }}</mat-card-title>
+          <mat-card-subtitle>{{
+            project.id ?? "unknown ID"
+          }}</mat-card-subtitle>
+          <mat-card-title>{{ project.title ?? "title" }}</mat-card-title>
         </mat-card-header>
         <mat-card-content>
-          <p>{{ project.price }}</p>
+          <p>{{ project.price ?? "price" }}</p>
           <mat-divider></mat-divider>
         </mat-card-content>
         <mat-card-actions>
