@@ -8,6 +8,7 @@ import { ProjectsNetworkService } from '../../../services/projectsNetwork.servis
 import { MatDialog } from '@angular/material/dialog';
 import { DialogCustomComponent } from '../../components/dialog-custom/dialog-custom.component';
 import { ProjectsService } from '../../../services/projects.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-home',
@@ -28,6 +29,8 @@ export class HomeComponent {
   private projectsNetworkService = inject(ProjectsNetworkService);
   private dialog = inject(MatDialog);
 
+  private dialogSubscription?: Subscription;
+
   ngOnInit() {
     this.projectsNetworkService
       .getData()
@@ -46,8 +49,12 @@ export class HomeComponent {
   openDialog() {
     const dialogRef = this.dialog.open(DialogCustomComponent);
 
-    dialogRef.afterClosed().subscribe((result) => {
+    this.dialogSubscription = dialogRef.afterClosed().subscribe((result) => {
       console.log(`Dialog result: ${result}`);
     });
   }
+
+  ngOnDestroy() {
+  this.dialogSubscription?.unsubscribe();
+}
 }
